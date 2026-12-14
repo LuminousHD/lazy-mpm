@@ -27,13 +27,13 @@ Nothing is assumed: every claim in the report comes from these runs. Code: `foss
    the row 9 baseline check: grams and env-s/s must match part C (74 / 78 / 85 g, 6.55 env-s/s at 16 envs, 7.6 at
    32). Revert and stop if it breaks something you can't fix in 15 min.
    Don't share the GPU with other jobs while timing: shared-GPU timings are useless.
-2. Clone this repo to `/workspace/fossor-sand-zone` (with `git lfs pull`).
-3. `cd /workspace/fossor-sand-zone && python -m pytest -q tests/test_sand_zone.py` (CPU logic, 7 tests).
+2. Clone this repo to `/workspace/lazy-mpm` (with `git lfs pull`).
+3. `cd /workspace/lazy-mpm && python -m pytest -q tests/test_sand_zone.py` (CPU logic, 7 tests).
 
 Run command (Isaac Lab main, kitless), with `mkdir -p /workspace/zone_runs`:
 ```
 source /workspace/isaaclab-main/.venv/bin/activate && cd /workspace/isaaclab-main
-DIG="FOSSOR_KITLESS=1 isaaclab -p /workspace/fossor-sand-zone/scripts/dig_demo.py --viz none --device cuda:0 --scoop_only --diag"
+DIG="FOSSOR_KITLESS=1 isaaclab -p /workspace/lazy-mpm/scripts/dig_demo.py --viz none --device cuda:0 --scoop_only --diag"
 ```
 All runs: defaults (8 mm, 1.5/axis, 120 Hz, 2 substeps, 16 iterations, 32 envs, part C caps), 3 cm scripted scoop.
 

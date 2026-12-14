@@ -1,6 +1,6 @@
-# Live sand zone: only simulate the sand near the bucket
+# Lazy MPM: only simulate the sand near the bucket
 
-A small add-on to **Newton's implicit MPM** (the granular solver behind Isaac Lab's sand) that keeps only the sand
+**Lazy MPM** is a small add-on to **Newton's implicit MPM** (the granular solver behind Isaac Lab's sand) that keeps only the sand
 around a digging bucket live and freezes the rest. The aim is to make MPM digging cheap enough for reinforcement
 learning, and to let us use a bigger pit and a finer grid at about the same cost.
 
@@ -73,8 +73,8 @@ Git LFS is needed, because the robot meshes are stored with it:
 
 ```bash
 git lfs install
-git clone https://github.com/LuminousHD/fossor-sand-zone.git
-cd fossor-sand-zone
+git clone https://github.com/LuminousHD/lazy-mpm.git
+cd lazy-mpm
 git lfs pull
 ```
 
@@ -136,7 +136,7 @@ Each run is a 3 cm scripted scoop with the training settings (8 mm voxels, 1.5 p
 ```bash
 source /workspace/isaaclab-main/.venv/bin/activate && cd /workspace/isaaclab-main
 mkdir -p /workspace/zone_runs
-DIG="FOSSOR_KITLESS=1 isaaclab -p /path/to/fossor-sand-zone/scripts/dig_demo.py --viz none --device cuda:0 --scoop_only --diag"
+DIG="FOSSOR_KITLESS=1 isaaclab -p /path/to/lazy-mpm/scripts/dig_demo.py --viz none --device cuda:0 --scoop_only --diag"
 
 $DIG --num_envs 1 --zone scaled --save /workspace/zone_runs/smoke.npz   # smoke test: 1 env, ~5 min
 
@@ -145,7 +145,7 @@ $DIG --save /workspace/zone_runs/live_b.npz                 # again: the noise f
 $DIG --zone fixed  --save /workspace/zone_runs/fixed.npz
 $DIG --zone scaled --save /workspace/zone_runs/scaled.npz
 
-python /path/to/fossor-sand-zone/scripts/compare_zone.py \
+python /path/to/lazy-mpm/scripts/compare_zone.py \
   /workspace/zone_runs/live_a.npz /workspace/zone_runs/live_b.npz /workspace/zone_runs/fixed.npz /workspace/zone_runs/scaled.npz
 ```
 
